@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>HS Analytics</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sports & Health AI</title>
+
+<style>
+
+.profile-section{
+padding:40px;
+}
+
+select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+}
+
+.profile-section button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#2563eb;
+color:white;
+}
+
+#analyticsOutput{
+margin-top:20px;
+padding:15px;
+background:#334155;
+border-radius:10px;
+white-space:pre-line;
+min-height:120px;
+}
+
+#mealOutput{
+margin-top:20px;
+padding:15px;
+background:#334155;
+border-radius:10px;
+white-space:pre-line;
+min-height:120px;
+}
+
+select{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+#workoutOutput{
+margin-top:20px;
+padding:15px;
+background:#334155;
+border-radius:10px;
+white-space:pre-line;
+}
+
+select{
+width:100%;
+padding:10px;
+border-radius:10px;
+}
+
+.login-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.login-box{
+background:#1e293b;
+padding:30px;
+border-radius:15px;
+width:350px;
+}
+
+.login-box h2{
+margin-bottom:20px;
+}
+
+.login-box input{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border:none;
+border-radius:8px;
+}
+
+.login-box button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.google-btn{
+background:#dc2626;
+color:white;
+}
+
+.close-btn{
+background:#6b7280;
+color:white;
+}
+
+#userWelcome{
+margin-left:20px;
+font-weight:bold;
+color:#60a5fa;
+}
+
+.dashboard-section{
+padding:40px;
+}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.dashboard-card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+}
+
+.dashboard-card input{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+}
+
+.dashboard-card button{
+padding:10px;
+cursor:pointer;
+}
+
+.app-container{
+display:flex;
+min-height:80vh;
+}
+
+.sidebar{
+width:280px;
+background:#111827;
+padding:20px;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+cursor:pointer;
+}
+
+.sidebar input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+}
+
+#chatHistory{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.chat-item{
+background:#1e293b;
+padding:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.main-content{
+flex:1;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#111827;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(135deg,#1e3a8a,#0f172a);
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    color:#d1d5db;
+}
+
+.section-title{
+    text-align:center;
+    margin-top:50px;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+}
+
+.chat-section{
+    max-width:900px;
+    margin:40px auto;
+    padding:20px;
+}
+</div>
+</div>
+
+.chat-box{
+    background:#1e293b;
+    border-radius:15px;
+    padding:20px;
+    min-height:250px;
+    margin-bottom:20px;
+    overflow-y:auto;
+}
+
+.message{
+    margin-bottom:15px;
+    padding:12px;
+    border-radius:10px;
+}
+
+.user{
+    background:#2563eb;
+}
+
+.ai{
+    background:#334155;
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+}
+
+.input-area input{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+}
+
+.input-area button{
+    padding:15px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#2563eb;
+    color:white;
+}
+
+.voice-btn{
+    background:#16a34a !important;
+}
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    padding:30px;
+    background:#111827;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#" onclick="openLogin()">
+Login
+</a>
+
+<a href="#">Dashboard</a>
+
+<span id="userWelcome"></span>
+
+</nav>
+
+<div class="logo">
+Sports & Health AI
+</div>
+
+
+</header>
+
+<section class="hero">
+
+<h1>
+Train Smarter.
+Stay Healthier.
+</h1>
+
+<p>
+AI-Powered Sports Training & Health Guidance
+</p>
+
+</section>
+
+<h2 class="section-title">
+Popular Suggestions
+</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="usePrompt('Create a football training plan')">
+<h3>⚽ Football Training</h3>
+<p>Create a football training plan</p>
+</div>
+
+<div class="card" onclick="usePrompt('Create a cricket fitness workout')">
+<h3>🏏 Cricket Fitness</h3>
+<p>Workout for cricket players</p>
+</div>
+
+<div class="card" onclick="usePrompt('Suggest healthy breakfast ideas')">
+<h3>🥗 Healthy Meals</h3>
+<p>Nutrition recommendations</p>
+</div>
+
+<div class="card" onclick="usePrompt('How can I improve stamina?')">
+<h3>🏃 Improve Stamina</h3>
+<p>Increase endurance and fitness</p>
+</div>
+
+<div class="card" onclick="usePrompt('Create a basketball training plan')">
+<h3>🏀 Basketball Training</h3>
+<p>Skill and fitness improvement</p>
+</div>
+
+<div class="card" onclick="usePrompt('How can I improve flexibility?')">
+<h3>🤸 Flexibility</h3>
+<p>Stretching and mobility advice</p>
+</div>
+
+</div>
+<div class="app-container">
+
+<div class="sidebar">
+
+<h2>Sports & Health AI</h2>
+
+<button onclick="newChat()">
++ New Chat
+</button>
+
+<input
+type="text"
+id="searchChats"
+placeholder="Search Chats"
+onkeyup="searchChats()"
+>
+
+<div id="chatHistory"></div>
+
+</div>
+
+<div class="main-content">
+<section class="chat-section">
+
+<div class="chat-box" id="chatBox">
+
+<div class="message ai">
+Welcome to Sports & Health AI! Click a suggestion or ask a question.
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input
+type="text"
+id="userInput"
+placeholder="Ask about sports, workouts, nutrition, or health..."
+>
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+<button
+class="voice-btn"
+onclick="startVoice()"
+>
+🎤
+</button>
+
+</div>
+
+</section>
+
+
+<section class="dashboard-section">
+
+<h2 class="section-title">
+Fitness Dashboard
+</h2>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card">
+
+<h3>🎯 Fitness Goal</h3>
+
+<input
+type="text"
+id="goalInput"
+placeholder="Example: Run 5km"
+>
+
+<button onclick="saveGoal()">
+Save Goal
+</button>
+
+<p id="goalDisplay">
+No goal set.
+</p>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>💧 Water Tracker</h3>
+
+<p id="waterCount">
+0 Glasses
+</p>
+
+<button onclick="addWater()">
++1 Glass
+</button>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>🔥 Workout Streak</h3>
+
+<p id="streakCount">
+0 Days
+</p>
+
+<button onclick="increaseStreak()">
+Workout Today
+</button>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>⚖️ BMI Calculator</h3>
+
+<input
+type="number"
+id="weight"
+placeholder="Weight (kg)"
+>
+
+<input
+type="number"
+id="height"
+placeholder="Height (cm)"
+>
+
+<button onclick="calculateBMI()">
+Calculate
+</button>
+
+<p id="bmiResult">
+BMI Result
+</p>
+
+</div>
+
+</div>
+</section>
+
+<div id="loginModal" class="login-modal">
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+>
+
+<button onclick="loginUser()">
+Login
+</button>
+
+<button
+class="google-btn"
+onclick="googleLogin()"
+> 
+Continue with Google
+</button>
+
+<button
+class="close-btn"
+onclick="closeLogin()"
+> 
+Close
+</button>
+
+</div>
+
+</div>
+
+<section class="dashboard-section">
+
+<h2 class="section-title">
+🏋️ Workout Plan Generator
+</h2>
+
+<div class="dashboard-card">
+
+<input
+type="number"
+id="userAge"
+placeholder="Age"
+>
+
+<select id="sport">
+
+<option>Cricket</option>
+<option>Football</option>
+<option>Basketball</option>
+<option>Tennis</option>
+<option>Running</option>
+<option>Squash</option>
+<option>Swimming</option>
+<option>Padel</option>
+<option>Golf</option>
+<option>Running</option>
+<option>Gym Fitness</option>
+<option>Badminton</option>
+<option>Hockey</option>
+<option>Table Tennis</option>
+<option>Karate</option>
+</option>
+
+</select>
+
+<br><br>
+
+<select id="fitnessLevel">
+
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+
+</select>
+
+<br><br>
+
+<button onclick="generateWorkout()">
+Generate Plan
+</button>
+
+<div id="workoutOutput">
+
+</div>
+
+</div>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2 class="section-title">
+🥗 Nutrition Planner
+</h2>
+
+<div class="dashboard-card">
+
+<label>Nutrition Goal</label>
+
+<select id="nutritionGoal">
+
+<option>Weight Loss</option>
+<option>Muscle Gain</option>
+<option>General Fitness</option>
+<option>Sports Performance</option>
+
+</select>
+
+<br><br>
+
+<label>Diet Type</label>
+
+<select id="dietType">
+
+<option>Vegetarian</option>
+<option>Jain</option>
+<option>Eggetarian</option>
+<option>Non-Vegetarian</option>
+
+</select>
+
+<br><br>
+
+<button onclick="generateMealPlan()">
+Generate Meal Plan
+</button>
+
+<button onclick="saveMealPlan()">
+Save Meal Plan
+</button>
+
+<div id="mealOutput">
+
+Choose your goal and generate a meal plan.
+
+</div>
+
+</div>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2 class="section-title">
+📊 Sports Analytics Dashboard
+</h2>
+
+<div class="dashboard-card">
+
+<input
+type="text"
+id="playerName"
+placeholder="Player Name"
+>
+
+<input
+type="number"
+id="matchesPlayed"
+placeholder="Matches Played"
+>
+
+<input
+type="number"
+id="totalPoints"
+placeholder="Total Runs / Goals / Points"
+>
+
+<button onclick="analyzePerformance()">
+Analyze Performance
+</button>
+
+<button onclick="savePerformance()">
+Save Performance
+</button>
+
+<div id="analyticsOutput">
+
+Enter player statistics to begin analysis.
+
+</div>
+
+</div>
+
+</section>
+
+<section class="profile-section">
+
+<h2 class="section-title">
+👤 User Profile
+</h2>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card">
+
+<h3>Name</h3>
+
+<input
+type="text"
+id="profileName"
+placeholder="Enter Name"
+>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Age</h3>
+
+<input
+type="number"
+id="profileAge"
+placeholder="Enter Age"
+>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Favorite Sport</h3>
+
+<input
+type="text"
+id="favoriteSport"
+placeholder="Cricket, Football..."
+>
+
+</div>
+
+<div class="dashboard-card">
+
+<h3>Diet Type</h3>
+
+<select id="dietType">
+
+<option>Vegetarian</option>
+
+<option>Eggetarian</option>
+
+<option>Jain</option>
+
+<option>Vegan</option>
+
+<option>Non-Vegetarian</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:20px;">
+
+<button onclick="saveProfile()">
+Save Profile
+</button>
+
+</div>
+
+<br>
+
+<div class="dashboard-card">
+
+<h3>Saved Profile</h3>
+
+<p id="savedName">
+Name: Not Set
+</p>
+
+<p id="savedAge">
+Age: Not Set
+</p>
+
+<p id="savedSport">
+Sport: Not Set
+</p>
+
+<p id="savedDiet">
+Diet: Not Set
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+Sports & Health AI © 2026
+
+</footer>
+
+<script>
+
+const chats =
+JSON.parse(
+localStorage.getItem("sportsHealthChats")
+) || [];
+
+let currentChat = null;
+
+const chatBox =
+document.getElementById("chatBox");
+function addMessage(text,type){
+
+const div =
+document.createElement("div");
+
+div.classList.add("message");
+div.classList.add(type);
+
+div.innerText = text;
+
+chatBox.appendChild(div);
+
+chatBox.scrollTop =
+chatBox.scrollHeight;
+
+}
+
+function usePrompt(prompt){
+
+document.getElementById("userInput").value =
+prompt;
+
+sendMessage();
+
+}
+
+async function sendMessage(){
+
+const input =
+document.getElementById(
+"userInput"
+);
+
+const text =
+input.value.trim();
+
+if(text===""){
+
+return;
+
+}
+
+addMessage(
+text,
+"user"
+);
+
+input.value="";
+
+try{
+
+const response =
+await fetch(
+
+"/chat",
+
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:JSON.stringify({
+
+message:text
+
+})
+
+}
+
+);
+
+const data =
+await response.json();
+
+addMessage(
+
+data.reply,
+
+"ai"
+
+);
+
+}
+catch(error){
+
+addMessage(
+
+"Unable to connect to AI.",
+
+"ai"
+
+);
+
+console.log(error);
+
+}
+
+}
+
+function startVoice(){
+
+if(!('webkitSpeechRecognition' in window)){
+
+alert(
+"Speech recognition not supported in this browser."
+);
+
+return;
+
+}
+
+const recognition =
+new webkitSpeechRecognition();
+
+recognition.lang="en-US";
+
+recognition.start();
+
+recognition.onresult =
+function(event){
+
+const transcript =
+event.results[0][0].transcript;
+
+document.getElementById("userInput").value =
+transcript;
+
+};
+
+}
+
+function newChat(){
+
+currentChat = {
+id: Date.now(),
+messages:[]
+};
+
+chats.push(currentChat);
+
+saveChats();
+
+renderHistory();
+
+chatBox.innerHTML="";
+
+}
+
+function saveChats(){
+
+localStorage.setItem(
+"sportsHealthChats",
+JSON.stringify(chats)
+);
+
+}
+
+function renderHistory(){
+
+const container =
+document.getElementById("chatHistory");
+
+container.innerHTML="";
+
+chats.forEach(chat=>{
+
+const item =
+document.createElement("div");
+
+item.className="chat-item";
+
+item.innerText =
+chat.messages[0]?.content ||
+"New Chat";
+
+item.onclick =
+()=>loadChat(chat.id);
+
+container.appendChild(item);
+
+});
+
+}
+
+function loadChat(id){
+
+currentChat =
+chats.find(
+chat=>chat.id===id
+);
+
+chatBox.innerHTML="";
+
+currentChat.messages.forEach(msg=>{
+
+addMessage(
+msg.content,
+msg.role==="user"
+? "user"
+: "ai"
+);
+
+});
+
+}
+
+function searchChats(){
+
+const search =
+document
+.getElementById("searchChats")
+.value
+.toLowerCase();
+
+const items =
+document.querySelectorAll(".chat-item");
+
+items.forEach(item=>{
+
+item.style.display =
+item.innerText
+.toLowerCase()
+.includes(search)
+? "block"
+: "none";
+
+});
+
+}
+
+renderHistory();
+
+function saveGoal(){
+
+const goal =
+document.getElementById("goalInput").value;
+
+localStorage.setItem(
+"fitnessGoal",
+goal
+);
+
+document.getElementById(
+"goalDisplay"
+).innerText = goal;
+
+}
+
+function addWater(){
+
+let water =
+Number(
+localStorage.getItem("water")
+) || 0;
+
+water++;
+
+localStorage.setItem(
+"water",
+water
+);
+
+document.getElementById(
+"waterCount"
+).innerText =
+water + " Glasses";
+
+}
+
+function increaseStreak(){
+
+let streak =
+Number(
+localStorage.getItem("streak")
+) || 0;
+
+streak++;
+
+localStorage.setItem(
+"streak",
+streak
+);
+
+document.getElementById(
+"streakCount"
+).innerText =
+streak + " Days";
+
+}
+
+function calculateBMI(){
+
+const weight =
+Number(
+document.getElementById("weight").value
+);
+
+const height =
+Number(
+document.getElementById("height").value
+) / 100;
+
+if(!weight || !height){
+
+return;
+
+}
+
+const bmi =
+weight /
+(height * height);
+
+document.getElementById(
+"bmiResult"
+).innerText =
+"BMI: " +
+bmi.toFixed(1);
+
+}
+
+function openLogin(){
+
+document.getElementById(
+"loginModal"
+).style.display="flex";
+
+}
+
+function closeLogin(){
+
+document.getElementById(
+"loginModal"
+).style.display="none";
+
+}
+
+function loginUser(){
+
+const email =
+document.getElementById("email").value;
+
+const password =
+document.getElementById("password").value;
+
+if(email==="" || password===""){
+
+alert(
+"Please fill all fields"
+);
+
+return;
+
+}
+
+localStorage.setItem(
+"userEmail",
+email
+);
+
+updateUserDisplay();
+
+closeLogin();
+
+}
+
+function googleLogin(){
+
+const demoUser =
+"googleuser@gmail.com";
+
+localStorage.setItem(
+"userEmail",
+demoUser
+);
+
+updateUserDisplay();
+
+closeLogin();
+
+}
+
+function logoutUser(){
+
+localStorage.removeItem(
+"userEmail"
+);
+
+updateUserDisplay();
+
+}
+
+function updateUserDisplay(){
+
+const email =
+localStorage.getItem(
+"userEmail"
+);
+
+const display =
+document.getElementById(
+"userWelcome"
+);
+
+if(email){
+
+display.innerHTML =
+email +
+' <button onclick="logoutUser()">Logout</button>';
+
+}else{
+
+display.innerHTML = "";
+
+}
+
+}
+
+function generateWorkout(){
+
+const age =
+document.getElementById("userAge").value;
+
+const sport =
+document.getElementById("sport").value;
+
+const level =
+document.getElementById("fitnessLevel").value;
+
+let plan = "";
+
+if(level==="Beginner"){
+
+plan =
+"Warm-up: 5 min\n" +
+"Jogging: 10 min\n" +
+"Sport Drills: 15 min\n" +
+"Stretching: 5 min";
+
+}
+
+else if(level==="Intermediate"){
+
+plan =
+"Warm-up: 10 min\n" +
+"Running: 20 min\n" +
+"Sport Drills: 25 min\n" +
+"Strength Work: 15 min";
+
+}
+
+else{
+
+plan =
+"Warm-up: 15 min\n" +
+"High Intensity Training: 30 min\n" +
+"Sport Drills: 30 min\n" +
+"Strength Training: 20 min";
+
+}
+
+document.getElementById(
+"workoutOutput"
+).innerHTML =
+
+"<h3>Workout Plan</h3>" +
+
+"<p><strong>Age:</strong> " +
+age +
+"</p>" +
+
+"<p><strong>Sport:</strong> " +
+sport +
+"</p>" +
+
+"<p><strong>Level:</strong> " +
+level +
+"</p>" +
+
+"<p>" +
+plan.replace(/\n/g,"<br>") +
+"</p>";
+
+}
+
+function generateMealPlan(){
+
+const goal =
+document.getElementById(
+"nutritionGoal"
+).value;
+
+const diet =
+document.getElementById(
+"dietType"
+).value;
+
+let mealPlan = "";
+
+if(goal==="Weight Loss"){
+
+if(diet==="Jain"){
+
+mealPlan =
+"Breakfast: Fruit Bowl and Milk\n" +
+"Lunch: Jain Dal, Roti and Salad\n" +
+"Dinner: Jain Vegetable Curry";
+
+}
+
+else if(diet==="Eggetarian"){
+
+mealPlan =
+"Breakfast: Boiled Eggs and Fruit\n" +
+"Lunch: Egg Salad\n" +
+"Dinner: Vegetable Soup";
+
+}
+
+else if(diet==="Non-Vegetarian"){
+
+mealPlan =
+"Breakfast: Eggs and Fruit\n" +
+"Lunch: Grilled Chicken Salad\n" +
+"Dinner: Fish and Vegetables";
+
+}
+
+else{
+
+mealPlan =
+"Breakfast: Oats and Fruit\n" +
+"Lunch: Salad and Paneer\n" +
+"Dinner: Soup and Vegetables";
+
+}
+
+}
+
+else if(goal==="Muscle Gain"){
+
+if(diet==="Jain"){
+
+mealPlan =
+"Breakfast: Milk and Dry Fruits\n" +
+"Lunch: Paneer, Dal and Rice\n" +
+"Dinner: Jain High-Protein Meal";
+
+}
+
+else if(diet==="Eggetarian"){
+
+mealPlan =
+"Breakfast: Omelette and Toast\n" +
+"Lunch: Rice and Eggs\n" +
+"Dinner: Paneer and Eggs";
+
+}
+
+else if(diet==="Non-Vegetarian"){
+
+mealPlan =
+"Breakfast: Eggs and Toast\n" +
+"Lunch: Chicken and Rice\n" +
+"Dinner: Fish or Chicken with Vegetables";
+
+}
+
+else{
+
+mealPlan =
+"Breakfast: Oats and Milk\n" +
+"Lunch: Paneer and Rice\n" +
+"Dinner: Dal, Roti and Vegetables";
+
+}
+
+}
+
+else if(goal==="Sports Performance"){
+
+mealPlan =
+"Breakfast: Banana and Oats\n" +
+"Lunch: Rice, Protein and Vegetables\n" +
+"Dinner: Recovery Meal with Carbohydrates";
+
+}
+
+else{
+
+mealPlan =
+"Breakfast: Balanced Meal\n" +
+"Lunch: Protein, Vegetables and Rice\n" +
+"Dinner: Healthy Balanced Dinner";
+
+}
+
+mealPlan +=
+"\n\nDiet Type: " +
+diet;
+
+document.getElementById(
+"mealOutput"
+).innerText =
+mealPlan;
+
+}
+
+function saveMealPlan(){
+
+const mealPlan =
+document.getElementById(
+"mealOutput"
+).innerText;
+
+localStorage.setItem(
+"savedMealPlan",
+mealPlan
+);
+
+alert(
+"Meal Plan Saved Successfully!"
+);
+
+}
+
+function analyzePerformance(){
+
+const player =
+document.getElementById(
+"playerName"
+).value;
+
+const matches =
+Number(
+document.getElementById(
+"matchesPlayed"
+).value
+);
+
+const points =
+Number(
+document.getElementById(
+"totalPoints"
+).value
+);
+
+if(
+player === "" ||
+matches <= 0 ||
+points < 0
+){
+
+alert(
+"Please enter valid data."
+);
+
+return;
+
+}
+
+const average =
+(points / matches)
+.toFixed(2);
+
+let rating = "";
+
+if(average >= 80){
+
+rating = "Elite";
+
+}
+
+else if(average >= 50){
+
+rating = "Excellent";
+
+}
+
+else if(average >= 30){
+
+rating = "Good";
+
+}
+
+else{
+
+rating = "Needs Improvement";
+
+}
+
+document.getElementById(
+"analyticsOutput"
+).innerHTML =
+
+"<h3>Performance Report</h3>" +
+
+"<p><strong>Player:</strong> " +
+player +
+"</p>" +
+
+"<p><strong>Matches:</strong> " +
+matches +
+"</p>" +
+
+"<p><strong>Total Points:</strong> " +
+points +
+"</p>" +
+
+"<p><strong>Average:</strong> " +
+average +
+"</p>" +
+
+"<p><strong>Rating:</strong> " +
+rating +
+"</p>";
+
+}
+
+function savePerformance(){
+
+const report =
+document.getElementById(
+"analyticsOutput"
+).innerHTML;
+
+localStorage.setItem(
+"savedPerformance",
+report
+);
+
+alert(
+"Performance Saved!"
+);
+
+}
+
+function saveProfile(){
+
+const name =
+document.getElementById(
+"profileName"
+).value;
+
+const age =
+document.getElementById(
+"profileAge"
+).value;
+
+const sport =
+document.getElementById(
+"favoriteSport"
+).value;
+
+const diet =
+document.getElementById(
+"dietType"
+).value;
+
+localStorage.setItem(
+"profileName",
+name
+);
+
+localStorage.setItem(
+"profileAge",
+age
+);
+
+localStorage.setItem(
+"favoriteSport",
+sport
+);
+
+localStorage.setItem(
+"dietType",
+diet
+);
+
+document.getElementById(
+"savedName"
+).innerText =
+"Name: " + name;
+
+document.getElementById(
+"savedAge"
+).innerText =
+"Age: " + age;
+
+document.getElementById(
+"savedSport"
+).innerText =
+"Sport: " + sport;
+
+document.getElementById(
+"savedDiet"
+).innerText =
+"Diet: " + diet;
+
+}
+
+window.onload = function(){
+
+const goal =
+localStorage.getItem(
+"fitnessGoal"
+);
+
+if(goal){
+
+document.getElementById(
+"goalDisplay"
+).innerText = goal;
+
+updateUserDisplay();
+
+}
+
+const water =
+localStorage.getItem("water");
+
+if(water){
+
+document.getElementById(
+"waterCount"
+).innerText =
+water + " Glasses";
+
+}
+
+const streak =
+localStorage.getItem("streak");
+
+if(streak){
+
+document.getElementById(
+"streakCount"
+).innerText =
+streak + " Days";
+
+}
+
+const savedMealPlan =
+localStorage.getItem(
+"savedMealPlan"
+);
+
+if(savedMealPlan){
+
+document.getElementById(
+"mealOutput"
+).innerText =
+savedMealPlan;
+
+}
+
+const savedPerformance =
+localStorage.getItem(
+"savedPerformance"
+);
+
+if(savedPerformance){
+
+document.getElementById(
+"analyticsOutput"
+).innerHTML =
+savedPerformance;
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
